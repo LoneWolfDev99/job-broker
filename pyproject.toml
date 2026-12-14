@@ -1,0 +1,22 @@
+[project]
+name = "job-broker"
+version = "1.0.0"
+description = "Shared GPU job broker (take-home exercise)"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "sqlalchemy>=2.0"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4"]
+
+[tool.uv]
+package = false  # an application, not a library: no build step
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
